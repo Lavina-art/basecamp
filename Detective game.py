@@ -1,9 +1,15 @@
+import time
+
 inventory = []
 puzzle_hint = ""
-
+# test git
 def add_item(item):
     inventory.append(item)
     print(f"\nYou stored [{item}] in your infinite pocketspace!")
+
+#quick time events
+#time.time()
+#als time.time() > dan de waarde (vb 3), gefaald
 
 def show_inventory():
     print("\n=== INVENTORY ===")
@@ -20,6 +26,15 @@ def hint(puzzle):
     else:
         print(puzzle_hint)
 
+
+def dprint(text):
+    for x in text:
+        time.sleep(0.08)
+        print(x, end = "")
+    print()
+    #letter van letter
+    #als enter, skipt time.sleep
+
 def menu():
     print("\n=== MENU ===")
     print("1. Continue")
@@ -27,6 +42,7 @@ def menu():
     print("3. Stop Game")
     #print("4. Background music")
     print("4. A tippie is not a biggy C:")
+
 
     while True:
         keuze = input("Choose an option: ")
@@ -50,10 +66,33 @@ def menu():
             print("2. Inventory")
             print("3. Stop Game")
             print("4. Hint")
+        elif keuze == "files":
+            if keuze in inventory:
+                while True:
+                    print("> 1. Student file #1")
+                    print("> 2. Student file #2")
+                    print("> 3. Student file #3")
+                    print("> 4. Student file #4")
+                    print("> 5. Student file #5")
+                    print("> 6. Student file #6")
+                    print("> 7. Exit")
+
+                    the_input = input("")
+                    if the_input == "1":
+                        pass
 
 
         else:
             print("Invalid")
+
+
+#move
+#if you type that, you go into a while == true loop and in every room you have different options where to go. option 1, optioon 2 etc. Under those options are also exit, if you type exit, you leave the while loop and can do whatever you want to do.
+
+# def direction():
+#     rooms = {'lobby': {'ways': {'math classroom': 'left', 'pathway': 'straight', 'science lab': 'right'}},
+#         'math classroom': {'direction: {'lobby': 'right'}}, 'science lab': {'ways': {'lobby': 'right'}}, 
+#     }
 
 def vraag(vraagtekst):
     while True:
@@ -80,7 +119,7 @@ def next_value():
 #Still have to make a def of the inventory :3 We can do it!
 
 #Start of the game
-print("Welcome to HR Mystery!")
+dprint("Welcome to HR Mystery!")
 
 while True:
     ready = vraag("Are you ready to play? (yes/no): ")
@@ -94,25 +133,30 @@ while True:
             uitleg = vraag("Do you want an explanation? (yes/no):")
 
             if uitleg.lower() == "yes":
-                print("\nIn this game you have to solve a missing case.")
-                print("Search for clues.")
-                print("Answer questions.")
-                print("Find the truth.")
+                dprint("\nIn this game you have to solve a missing case.")
+                dprint("Search for clues.")
+                dprint("Answer questions.")
+                dprint("Find the truth.")
 
                 next_value()
 
-                print("\nPress 'Enter' to continue")
-                print("Type 'menu' to go into the menu")
+                dprint("\nPress 'Enter' to continue")
+                dprint("You can always type 'menu' to go into the menu")
+                dprint("\nThe menu contains the following options: ")
+                dprint("\n1. Continue")
+                dprint("2. Inventory")
+                dprint("3. Stop Game")
+                dprint("4. A pity hint.")
 
                 break
             elif uitleg.lower() == "no":
                 break
             else:
                 print("Please type 'yes' or 'no'")
-
-        next_value()
         
         print("\nThe game starts now!")
+
+        next_value()
 
         #Point of view from missing person!
         print("\n point of view from '???'")
@@ -193,42 +237,46 @@ while True:
 
             if choice.upper() == "A":
                 print("\nYou decide to go to room B302.")
+
+                next_value()
+
                 break
                 
             elif choice.upper() == "B":
                 print("\nYou decide to leave.")
                 print("This is way too weird.")
                 print("You quickly walk towards the exit.")
+
+                next_value()
+
+                print("\nYou push against the door.")
+                print("Nothing happens.")
+
+                print("\nYou try again.")
+
+                next_value()
+
+                print("\nThe door won't open.")
+                print("Every exit is locked.")
+
+                next_value()
+
+                print('\nYou: What the helly...?')
+
+                next_value()
+
+                print("\nYour eyes fall back on the note.")
+                print("'Meet me in room B302 at 21:00.'")
+
+                next_value()
+
+                print("\nLooks like you don't have much of a choice.")
+
+                next_value()
                 break
+
             else:
                 print("Please enter 'A' or 'B'")
-
-        next_value()
-
-        print("\nYou push against the door.")
-        print("Nothing happens.")
-
-        print("\nYou try again.")
-
-        next_value()
-
-        print("\nThe door won't open.")
-        print("Every exit is locked.")
-
-        next_value()
-
-        print('\nYou: What the helly...?')
-
-        next_value()
-
-        print("\nYour eyes fall back on the note.")
-        print("'Meet me in room B302 at 21:00.'")
-
-        next_value()
-
-        print("\nLooks like you don't have much of a choice.")
-
-        next_value()
         
             
         #Point of view from the detective
@@ -339,6 +387,7 @@ while True:
         print("\nYou keep walking...")
 
         puzzle1_running = True
+        count = 0
         while puzzle1_running:
             print("\n1. > Look under a stone.")
             print("2. > Search in a tree.")
@@ -391,6 +440,13 @@ while True:
             elif choose == "4":
                 print("\nUm, why are you looking up in the sky?")
                 print("There is nothing to see but the snow falling down the sky")
+
+                count += 1
+                # new heaven ending
+                if count == 3:
+                    dprint("'For king and country!'")
+                    
+
                 next_value()
             elif choose == "5":
                 while True:
@@ -398,9 +454,9 @@ while True:
                     print("type 'exit' if you want to exit 'found everything?'")
                     if answer1 == "3":
                         answer2 = vraag("which answer is question 2? ")
-                        if answer2 == "5":
+                        if answer2 == "6":
                             answer3 = vraag("which answer is question 3? ")
-                            if answer3 == "6":
+                            if answer3 == "5":
                                 print("\n'The equivalent of '365' connects to a year...?'")
                                 next_value()
                                 print("\nMaybe this is a hint for the schoolgate lock.")
@@ -506,18 +562,270 @@ while True:
 
         next_value()
 
-        print("\nIt is very dark..")
+        print("\nIt is very dark in here.")
         print("All the lights in the building are off.")
 
         next_value()
 
-        #maybe you find a light switch to turn on the power or you get a flashlight somewhere or your phone flashlight
-        #maybe task to find or turn on light, or just do everything
+        print("\nYou take a few steps forward.")
+        print("Suddenly, the door closes behind you.")
+
+        next_value()
+
+        print("\nYou turn around and try to open it again.")
+        print("The door doesn't move.")
+
+        print("\n'Well, that's just great...")
+
+        next_value()
+
+        print("\nYou look around, but you can barely see anything.")
+        print("Your footsteps echo through the empty hallway.")
+
+        print("\nYou need to find a way to turn on the lights.")
+
+        next_value()
+
+        print("\nThe hallway splits into three directions.")
+        print("Unfortunately, there are no signs indicating where they lead.")
+
+        print("\nBruh.")
+
+        next_value()
+
+        print("\nThere seems to be a door at the end of each hallway.")
+        print("If you could find the electrical, maybe you can turn the lights back on.")
+
+        print("\nWhich way should you go?")
+
+            # rooms = {'lobby': {'ways': {'math classroom': 'left', 'pathway': 'straight', 'science lab': 'right'}}, 
+            #         'math classroom': {'ways': {'lobby': 'right'}
+            #         'pathway': {'ways': {'science classroom': 'left', 'security room': 'right'}},
+            #         'science classroom': {'ways': 'right'}
+            #     }, 'electrical': {'ways': {'lobby': 'right'}
+            #                            }}
+
+            # direction_input = input("Where should I go?")
+            # if [direction_input] in rooms[lobby][ways]:
+            #     kamer = rooms[lobby][ways]
+            # kamer = 'lobby'
+
+        # 3 rooms, you are trying to search for the electrical room because all light are off.
+        # you can't see anything, so you first have to find the electrical room.
+        # after that you can start investigating.
+
+        #syteem van de 3 kamers en de lobby.
+        kamer_raadsels = True
+
+        while kamer_raadsels == True:
+            # je bent nu in de lobby
+            kamer = 'lobby'
+            #the room you're currently in.
+            print(f'\n ---- {kamer} ----')
+
+            print("\n1. > move")
+            print("2. > investigate")
+
+            move = vraag('').lower()
+
+            if move == 'move' or move == '1':
+                # opties van waar je naartoe wilt
+                print("\n1. > left (???)")
+                print("2. > straight (???)")
+                print("3. > right (???)")
+
+                # keuze
+                direction_input = vraag("Where should I go? ").lower()
+
+                # als je naar links toe gaat, ben je bij wiskunde
+                if direction_input == 'left' or direction_input == '1':
+                    kamer = 'math classroom'
+                    while True:
+                        print(f'\n ---- ??? ----')
+                        print("\n 'I can't see anything...'")
+
+                        print("\n1. > move")
+                        print("2. > investigate")
+
+                        move = vraag('').lower()
+
+                        if move == 'move' or move == '1':
+                            print("\n > right (lobby)")
+
+                            direction_input = vraag("Where should I go? ")
+
+                            if direction_input == 'right':
+                                break
+                        elif move == 'investigate' or move == '2':
+                            print("\n'I can make out a few desks and some things written on the large whiteboard.'")
+                            print("\n'But it's too dark to read anything.'")
+
+                            next_value()
+
+                #als je rechtdoor gaat, ben je bij scheikunde
+                elif direction_input == 'straight' or direction_input == '2':
+                    kamer = 'Science classroom'
+                    while True:
+                        print(f'\n ---- ??? ----')
+                        print("\n'I can't see anything..'")
+
+                        print("\n1. > move")
+                        print("2. > investigate")
+
+                        move = vraag('').lower()
+
+                        # terug naar lobby
+                        if move == 'move' or move == '1':
+                            print("\n > back (lobby)")
+
+                            direction_input = vraag("Where should I go? ")
+
+                            if direction_input == 'back':
+                                break
+                        elif move == 'investigate' or move == '2':
+                            print("\n'There are tables and some things on the table.'")
+                            print("\n'But I can barely see anything in this darkness.'")
+
+                            next_value()
+
+                # Als je naar rechts gaat ben je in bij de electrical kamer.
+                elif direction_input == 'right' or direction_input == '3':
+                    kamer = 'electrical'
+                    while True:
+                        print(f'\n ---- ??? ----')
+                        print("\n'I can't see anything..'")
+
+                        print("\n1. > move")
+                        print("2. > investigate")
+
+                        move = vraag('').lower()
+
+                        if move == 'move' or move == '1':
+                            print("\n > left (lobby)")
+
+                            direction_input = vraag("Where should I go? ")
+
+                            if direction_input == 'left':
+                                break
+                        elif move == 'investigate' or move == '2':
+                                print("\n'This room is filled with electrical panels and wires.'")
+
+                                next_value()
+
+                                print("\n'Wait... this must be the electrical room.'")
+
+                                kamer_raadsels = False
+                                break
+
+
+            # if you want to investigate the lobby
+            elif move == 'investigate' or move == '2':
+                print("\nYou can't see anything right now...")
+
+                print("\nTry to find the electrical room.")
+
+                next_value()
+
+
+        #ELECTRICAL ROOM
         
-            
+        # print("\nYES! FOUND IT!")
+        # print("You grab the handle and push the door open.")
+        
+        # next_value()
+
+        print("\nThe door creaks loudly as you step inside.")
+        print("A strong smell of burnt rubber fills the room.")
+
+        print("You can see the electrical box!")
+
+        next_value()
+
+        print("'Huh...?'")
+
+        next_value()
+        
+        print("\nYou approach the main panel, hoping to restore the power.")
+        print("But something is terribly wrong...")
+
+        next_value()
+
+        print("\nThe wires are cut.")
+        print("Almost every single one of them.")
+        print("Some hang loosely from the panel, exposing the copper inside.")
+        
+        next_value()
+        
+        print("\nWait a damn minute...")
+
+        next_value()
+
+        print("\nYou inspect the panel more closely.")
+        print("'Someone deliberately cut them.'")
+        print("'But why would anyone do that?'")
+
+        next_value()
+
+        print("\nSomething catches your eye.")
+        print("An old flashlight lies on a dusty shelf.")
+
+        next_value()
+
+        print("\n'This might come in handy...'")
+        print("You pick it up, but it doesn't turn on.")
+
+        next_value()
+        
+        print("\nYou open the battery compartment.")
+
+        next_value()
+
+        print("Empty.")
+        print("'Of course. This also doesn't work.'")
+
+        next_value()
+
+        print("\n'Let me see if I can find some batteries in this room...'")
+
+        while True:
+            print("\n1. > Open cabinet")
+            print("2. > Search drawers")
+            print("3. > Check shelves")
+
+            search = vraag("\nWhere should I look? ").lower()
+
+            if search == "1" or search == "cabinet":
+                print("\n'Nope. Nothing in here.'")
+
+            elif search == "2" or search == "drawers":
+                print("\n'Just a bunch of useless stuff. No batteries.'")
+
+            elif search == "3" or search == "shelves":
+                print("\nYES! FOUND THEM!")
+                print("You find a pair of batteries on the shelf.")
+                add_item("batteries")
+                break
+
+            else:
+                print("\nPlease choose 1, 2 or 3.")
+
+        next_value()
+
+        print("\nYou insert the batteries into the flashlight.")
+        print("You press the button.")
+
+        next_value()
+
+        print("\nCLICK.")
+        print("The flashlight turns on.")
+        
+
         break
+
     else:
         print("Please enter 'yes' or 'no'.")
+
+    
 
 #idee raadsel
 #Abcderfffdjcj llg 
